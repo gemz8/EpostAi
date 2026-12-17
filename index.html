@@ -49,13 +49,13 @@ linear-gradient(transparent 84.8%,rgba(255,255,255,.25) 85%,transparent 85.2%)}
 .logo img{width:100%;height:100%;object-fit:contain;background:#fff}
 .eyebrow{letter-spacing:.45cqw;text-transform:uppercase;font-size:calc(2.5cqw*var(--fit)*var(--scale));color:#ffe9a8;font-weight:700}
 h1{margin:0;font-size:calc(8.2cqw*var(--fit)*var(--scale)*var(--hfs));line-height:1.05;max-width:96%}
-.offer{display:inline-block;background:var(--ac);padding:calc(1.2cqw*var(--fit)) calc(3.4cqw*var(--fit));border-radius:999px;font-weight:900;font-size:calc(3.8cqw*var(--fit)*var(--scale)*var(--ofs))}
+.offer{display:inline-block;background:var(--offerbg,var(--ac));border:2px solid var(--offerbd,transparent);padding:calc(1.2cqw*var(--fit)) calc(3.4cqw*var(--fit));border-radius:999px;font-weight:900;font-size:calc(3.8cqw*var(--fit)*var(--scale)*var(--ofs))}
 .desc{font-size:calc(3.1cqw*var(--fit)*var(--scale)*var(--dfs));opacity:.94;max-width:92%;line-height:1.3}
 .photo{width:66%;height:calc(30cqw*var(--fit));object-fit:cover;border-radius:16px;border:3px solid rgba(255,255,255,.65);flex:none}
 .price{font-size:calc(5cqw*var(--fit)*var(--scale));font-weight:900;color:#ffe9a8}
 .name{font-weight:900;font-size:calc(3.8cqw*var(--fit)*var(--scale))}.company{opacity:.9;font-size:calc(3cqw*var(--fit)*var(--scale))}
 .btns{display:flex;flex-wrap:wrap;gap:calc(1.2cqw*var(--fit));justify-content:center}
-.btns a{background:rgba(255,255,255,.94);color:#17204a;text-decoration:none;font-weight:800;padding:calc(1.3cqw*var(--fit)) calc(2.6cqw*var(--fit));border-radius:999px;font-size:calc(2.6cqw*var(--fit)*var(--scale))}
+.btns a{background:var(--btnbg,rgba(255,255,255,.94));color:var(--btnfg,#17204a);border:2px solid var(--btnbd,transparent);text-decoration:none;font-weight:800;padding:calc(1.3cqw*var(--fit)) calc(2.6cqw*var(--fit));border-radius:999px;font-size:calc(2.6cqw*var(--fit)*var(--scale))}
 .social{display:flex;gap:calc(1.4cqw*var(--fit));justify-content:center;flex-wrap:wrap}
 .social a{width:calc(7cqw*var(--fit));height:calc(7cqw*var(--fit));border-radius:50%;background:rgba(255,255,255,.18);color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:calc(3.4cqw*var(--fit))}
 .qrbox{position:absolute;bottom:3.5%;z-index:3;background:#fff;color:#111;border-radius:12px;padding:calc(1cqw*var(--fit));text-align:center}
@@ -98,7 +98,7 @@ shape:"instagram",theme:"aurora",accent:"#7c3aed",c1:"#1e1b4b",c2:"#0ea5e9",useC
 logo:"",photo:"",photoMode:"frame",eyebrow:"Special Offer",headline:"Natural Ceylon Gemstones",
 offer:"Up to 25% OFF",desc:"Beautiful natural gemstones and jewellery from Sri Lanka. Visit us today.",
 price:"",name:"Wasantha Chandrakumara",company:"GEMZ Int: HK",phone:"",email:"",website:"",address:"",
-qr:true,qrLink:"https://is.gd/PgDFnH",qrPos:"right",qrText:true,links:{},logoShape:"rounded",logoPos:"center",logoSize:1,contentScale:1,headlineSize:1,offerSize:1,descSize:1};
+qr:true,qrLink:"https://is.gd/PgDFnH",qrPos:"right",qrText:true,links:{},logoShape:"rounded",logoPos:"center",logoSize:1,contentScale:1,headlineSize:1,offerSize:1,descSize:1,buttonStyle:'white',buttonColor:'#7c3aed',offerStyle:'color',offerColor:''};
 function save(){try{localStorage.setItem("epost_data",JSON.stringify(d))}catch(e){}}
 function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function toast(m){const t=$("toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",4200)}
@@ -121,7 +121,7 @@ function postHTML(clickable){
  const fit=ratio>=2.6?.42:ratio>=1.7?.58:ratio>=1.25?.78:ratio>=.85?1:ratio>=.65?1.02:1.06;
  const btn=(href,icon,text)=>href?`<a ${clickable?`href="${esc(href)}" target="_blank"`:""}><i class="${icon}"></i> ${text}</a>`:"";
  const social=SOCIALS.filter(x=>d.links[x[0]]).map(x=>`<a ${clickable?`href="${esc(d.links[x[0]])}" target="_blank"`:""} style="background:${x[3]}" title="${x[1]}"><i class="${x[2]}"></i></a>`).join("");
- return `<div class="post ${d.shape==="round"?"round":""}" id="post" data-fit="${fit}" style="--ac:${d.accent};--c1:${d.c1};--c2:${d.c2};--fit:${fit};--scale:${d.contentScale||1};--hfs:${d.headlineSize||1};--ofs:${d.offerSize||1};--dfs:${d.descSize||1};--logosize:${d.logoSize||1};aspect-ratio:${s[2]}/${s[3]};${ratio>1.4?"width:min(94vw,860px)":""}">
+ return `<div class="post ${d.shape==="round"?"round":""}" id="post" data-fit="${fit}" style="--ac:${d.accent};--c1:${d.c1};--c2:${d.c2};--fit:${fit};--scale:${d.contentScale||1};--hfs:${d.headlineSize||1};--ofs:${d.offerSize||1};--dfs:${d.descSize||1};--logosize:${d.logoSize||1};--btnbg:${d.buttonStyle==="color"?(d.buttonColor||d.accent):d.buttonStyle==="none"?"transparent":"rgba(255,255,255,.94)"};--btnfg:${d.buttonStyle==="white"?"#17204a":"#fff"};--btnbd:${d.buttonStyle==="none"?"rgba(255,255,255,.85)":"transparent"};--offerbg:${d.offerStyle==="none"?"transparent":(d.offerColor||d.accent)};--offerbd:${d.offerStyle==="none"?"rgba(255,255,255,.85)":"transparent"};aspect-ratio:${s[2]}/${s[3]};${ratio>1.4?"width:min(94vw,860px)":""}">
  <div class="gridbg"></div>${effectHTML()}
  ${d.photo&&d.photoMode==="background"?`<img src="${esc(d.photo)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.38;z-index:0">`:""}
  <div class="in">
@@ -169,6 +169,11 @@ function build(){
  <div><label>Background 1</label><input type="color" value="${d.c1}" oninput="setColor('c1',this.value)"></div></div>
  <label>Background 2</label><input type="color" value="${d.c2}" oninput="setColor('c2',this.value)">
  <p><button class="ghost" onclick="resetColors()">Use template colours</button></p>
+ <label>Button background</label><select onchange="upd('buttonStyle',this.value)">
+ <option value="white" ${d.buttonStyle==="white"?"selected":""}>White background</option>
+ <option value="color" ${d.buttonStyle==="color"?"selected":""}>Colour background</option>
+ <option value="none" ${d.buttonStyle==="none"?"selected":""}>No colour (transparent)</option></select>
+ <label>Button background colour</label><input type="color" value="${d.buttonColor||d.accent}" oninput="d.buttonColor=this.value;d.buttonStyle='color';save();paint()">
  <h3>3. Animation effect</h3><select onchange="upd('effect',this.value)">
  ${EFFECTS.map(e=>`<option value="${e[0]}" ${d.effect===e[0]?"selected":""}>${e[1]}</option>`).join("")}</select>
  <h3>4. Logo & photo upload</h3>
@@ -202,6 +207,8 @@ function build(){
  <option value="">Choose ready text…</option><option>Special Offer</option><option>New Arrival</option>
  <option>Limited Time Offer</option><option>Up to 25% OFF</option><option>Order Now</option><option>Visit Us Today</option></select>
  ${field("Offer text","offer")}
+ <label>Offer text background colour</label><input type="color" value="${d.offerColor||d.accent}" oninput="d.offerColor=this.value;d.offerStyle='color';save();paint()">
+ <label><input type="checkbox" style="width:auto" ${d.offerStyle==="none"?"checked":""} onchange="d.offerStyle=this.checked?'none':'color';save();paint()"> Offer text background: no colour</label>
  <label>Description</label><textarea oninput="upd('desc',this.value)">${esc(d.desc)}</textarea>
  ${field("Price (optional)","price","Rs. 25,000")}
  <h3>6. Name, company & buttons</h3>

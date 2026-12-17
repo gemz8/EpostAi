@@ -38,7 +38,7 @@ background:linear-gradient(135deg,var(--b1),var(--b2));isolation:isolate}
 .post .bg:before{content:"";position:absolute;inset:0;background:linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px);background-size:34px 34px;mask-image:radial-gradient(circle at 50% 35%,#000 0,#0000 78%)}
 .post .bg:after{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg at 50% 50%,transparent 0 42%,#ffffff22 50%,transparent 58% 100%);animation:spin 22s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.flowlines{position:absolute;inset:0;width:100%;height:100%;color:#d4af37;transform-origin:50% 70%;animation:ribbonfly 7s ease-in-out infinite alternate}
+.flowlines{position:absolute;inset:0;width:100%;height:100%;color:#d4af37;transform-origin:50% 70%;animation:flowfly 7s ease-in-out infinite alternate}
 .flowlines path{fill:none;stroke-linecap:round}
 .flowlines .base{stroke:#c9a227;stroke-width:1;opacity:.85;filter:drop-shadow(0 0 3px #d4af37)}
 .flowlines .ribbon{fill:#fff;opacity:.07;stroke:none}
@@ -47,11 +47,10 @@ background:linear-gradient(135deg,var(--b1),var(--b2));isolation:isolate}
 .flowlines .flow2{animation-duration:7.5s;animation-delay:-2.5s}
 .flowlines .flow3{animation-duration:6.5s;animation-delay:-4s}
 @keyframes linemove{to{stroke-dashoffset:-400}}
-@keyframes ribbonfly{from{transform:translate(-8px,-10px) rotate(-.7deg)}50%{transform:translate(6px,4px) rotate(.4deg)}to{transform:translate(-4px,12px) rotate(.8deg)}}
+@keyframes flowfly{from{transform:translate(-8px,-10px) rotate(-.7deg)}50%{transform:translate(6px,4px) rotate(.4deg)}to{transform:translate(-4px,12px) rotate(.8deg)}}
 .flowlines .band{stroke:url(#goldRibbon);stroke-width:16;opacity:.35;stroke-dasharray:180 220;animation:bandmove 6s linear infinite;filter:blur(1px) drop-shadow(0 0 10px #d4af37)}
 .flowlines .band2{stroke-width:10;opacity:.28;animation-duration:8s;animation-delay:-3s}
 @keyframes bandmove{to{stroke-dashoffset:-400}}
-background:linear-gradient(90deg,transparent,#b8860b 25%,#ffd700 45%,#fff8dc 55%,#ffd700 65%,transparent);
 .orb{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55;z-index:0;animation:float 7s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-26px)}}
 .sweep{position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.28) 50%,transparent 58%);animation:sweep 4.5s linear infinite;z-index:1;pointer-events:none}
@@ -66,11 +65,6 @@ linear-gradient(90deg,transparent 14.8%,rgba(255,255,255,.25) 15%,transparent 15
 linear-gradient(transparent 84.8%,rgba(255,255,255,.25) 85%,transparent 85.2%)}
 .wave{position:absolute;left:-20%;right:-20%;bottom:-18%;height:45%;border-radius:50%;background:rgba(255,255,255,.14);z-index:0;animation:wave 6s ease-in-out infinite}
 @keyframes wave{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-18px) rotate(2deg)}}
-.ribbon{position:absolute;left:-30%;width:160%;height:9%;z-index:1;pointer-events:none;border-radius:999px;
-background:linear-gradient(90deg,transparent,#b8860b 18%,#ffd700 38%,#fff3b0 50%,#ffd700 62%,#b8860b 82%,transparent);
-opacity:.85;filter:drop-shadow(0 0 14px rgba(255,215,0,.75));animation:ribbonfly 7s ease-in-out infinite}
-.ribbon.r2{height:5%;opacity:.55;animation-duration:10s;animation-delay:-4s}
-@keyframes ribbonfly{0%{top:12%;transform:rotate(-14deg) translateX(-6%)}50%{top:62%;transform:rotate(-8deg) translateX(6%)}100%{top:12%;transform:rotate(-14deg) translateX(-6%)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 .in{position:relative;z-index:2;padding:4.5% 5%;height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:calc(1.6cqw*var(--fit)*var(--scale));overflow:hidden}
 .logorow{width:100%;display:flex;flex:none}.logorow.left{justify-content:flex-start}.logorow.center{justify-content:center}.logorow.right{justify-content:flex-end}
@@ -91,7 +85,7 @@ h1{margin:0;font-size:calc(8.2cqw*var(--fit)*var(--scale)*var(--hfs));line-heigh
 .qrbox{position:absolute;bottom:3.5%;z-index:3;background:#fff;color:#111;border-radius:12px;padding:calc(1cqw*var(--fit));text-align:center}
 .qrbox.right{right:4%}.qrbox.left{left:4%}
 .qrbox .q{width:calc(15cqw*var(--fit));height:calc(15cqw*var(--fit));margin:auto}.qrbox .q img,.qrbox .q canvas{width:100%!important;height:100%!important}
-.qrbox small{display:block;font-size:calc(1.8cqw*var(--fit));font-weight:700;margin-top:3px;max-width:calc(17cqw*var(--fit));word-break:break-all}
+.qrlabel{display:block;font-size:calc(2.4cqw*var(--fit));font-weight:900;margin-bottom:3px;color:#111}.qrbox small{display:block;font-size:calc(1.8cqw*var(--fit));font-weight:700;margin-top:3px;max-width:calc(17cqw*var(--fit));word-break:break-all}
 .post.round .in{padding:11% 15%}
 .foot{margin-top:auto;font-size:calc(2.1cqw*var(--fit));opacity:.95;line-height:1.35;flex:none;max-width:64%}.foot b{color:#ffe9a8}
 .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
@@ -131,7 +125,7 @@ shape:"instagram",theme:"aurora",accent:"#7c3aed",c1:"#0f2027",c2:"#2c5364",b3:"
 logo:"",photo:"",photoMode:"frame",eyebrow:"Special Offer",headline:"Natural Ceylon Gemstones",
 offer:"Up to 25% OFF",desc:"Beautiful natural gemstones and jewellery from Sri Lanka. Visit us today.",
 price:"",name:"Wasantha Chandrakumara",company:"GEMZ Int: HK",phone:"",email:"",website:"",address:"",
-qr:true,qrLink:"https://is.gd/PgDFnH",qrPos:"right",qrText:true,links:{},logoShape:"rounded",logoPos:"center",logoSize:1,contentScale:1,headlineSize:1,offerSize:1,descSize:1,buttonStyle:'white',buttonColor:'#7c3aed',offerStyle:'color',offerColor:''};
+qr:true,qrLabel:"Scan me",qrLink:"https://is.gd/PgDFnH",qrPos:"right",qrText:true,links:{},logoShape:"rounded",logoPos:"center",logoSize:1,contentScale:1,headlineSize:1,offerSize:1,descSize:1,buttonStyle:'white',buttonColor:'#7c3aed',offerStyle:'color',offerColor:''};
 function save(){try{localStorage.setItem("epost_data",JSON.stringify(d))}catch(e){}}
 function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function toast(m){const t=$("toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",4200)}
@@ -147,7 +141,6 @@ function effectHTML(){
  if(d.effect==="sweep"||d.effect==="gem")h+='<i class="sweep"></i>';
  if(d.effect==="circuit")h+='<i class="circuit"></i>';
  if(d.effect==="wave")h+='<i class="wave"></i>';
- if(d.effect==="ribbon")h+='<i class="ribbon"></i><i class="ribbon r2"></i>';
  if(d.effect==="sparkle"||d.effect==="gem"){for(let i=0;i<26;i++)h+=`<i class="spark" style="left:${(i*37)%96}%;top:${(i*29)%92}%;animation-delay:${(i%9)*.3}s"></i>`}
  return h}
 function flowSVG(){return `<svg class="flowlines" viewBox="0 0 400 560" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="goldRibbon" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d4af37" stop-opacity="0"/><stop offset=".35" stop-color="#ffdf8e"/><stop offset=".55" stop-color="#fff6d8"/><stop offset=".75" stop-color="#d4af37"/><stop offset="1" stop-color="#d4af37" stop-opacity="0"/></linearGradient></defs><path class="band" d="M-20,438 C120,428 262,348 420,182"/><path class="band band2" d="M-20,478 C142,456 284,386 420,264"/><path class="band band2" d="M-20,542 C122,500 282,500 420,546"/><path class="ribbon" d="M-20,470 C90,420 210,470 300,400 C350,362 390,300 420,230 L420,580 L-20,580 Z"/><path class="ribbon2" d="M-20,520 C110,470 240,530 420,460 L420,580 L-20,580 Z"/><path class="base" d="M-20,438 C120,428 262,348 420,182"/><path class="flow" d="M-20,438 C120,428 262,348 420,182"/><path class="base" d="M-20,478 C142,456 284,386 420,264"/><path class="flow flow2" d="M-20,478 C142,456 284,386 420,264"/><path class="base" d="M-20,542 C122,500 282,500 420,546"/><path class="flow flow3" d="M-20,542 C122,500 282,500 420,546"/></svg>`}
@@ -182,7 +175,7 @@ function postHTML(clickable){
   ${social?`<div class="social">${social}</div>`:""}
   <div class="foot">powered by <b>GEMZ Ai Studio</b><br>© 2026 GEMZ Ai Studio. All rights reserved.</div>
  </div>
- ${d.qr?`<div class="qrbox ${d.qrPos}"><div class="q" id="qr"></div>${d.qrText?`<small>${esc(d.qrLink)}</small>`:""}</div>`:""}
+ ${d.qr?`<div class="qrbox ${d.qrPos}">${d.qrLabel?`<b class="qrlabel">${esc(d.qrLabel)}</b>`:""}<div class="q" id="qr"></div>${d.qrText?`<small>${esc(d.qrLink)}</small>`:""}</div>`:""}
  </div>`}
 function drawQR(){const q=$("qr");if(!q||!d.qr)return;q.innerHTML="";
  try{new QRCode(q,{text:d.qrLink,width:82,height:82,correctLevel:QRCode.CorrectLevel.M})}
@@ -203,7 +196,7 @@ function build(){
  <h3>1. Post shape / platform</h3><div class="grid">
  ${SHAPES.map(s=>`<button class="${d.shape===s[0]?"on":""}" onclick="setShape('${s[0]}')">${s[1]}<br><small>${s[2]}×${s[3]}</small></button>`).join("")}</div>
  <h3>2. AI style templates (moving lines on every template)</h3><div class="swatches">
- ${THEMES.map(t=>`<div class="sw ${d.theme===t[0]?"on":""}" onclick="setTheme('${t[0]}')"><i style="background:${t[2]}"></i><span>${t[1]}</span><small>${t[7]||""}</small></div>`).join("")}</div>
+ ${THEMES.map(t=>{const sel=d.theme===t[0];const bg=sel?`radial-gradient(circle at 18% 18%,${d.accent} 0,transparent 55%),radial-gradient(circle at 85% 90%,${d.c2} 0,transparent 60%),linear-gradient(135deg,${d.c1},${d.c2})`:`radial-gradient(circle at 18% 18%,${t[5]} 0,transparent 55%),radial-gradient(circle at 85% 90%,${t[6]} 0,transparent 60%),linear-gradient(135deg,${t[3]},${t[4]})`;return `<div class="sw ${sel?"on":""}" onclick="setTheme('${t[0]}')"><i style="background:${bg}"></i><span>${t[1]}</span><small>${t[7]||""}</small></div>`}).join("")}</div>
  <p class="note">Select one template, then change its 3 visible colours:</p>
  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
  <div><label>Accent / button colour</label><input type="color" value="${d.accent}" oninput="setColor('accent',this.value)"></div>
@@ -258,9 +251,19 @@ function build(){
  ${field("Website","website","https://…")}${field("Address for Map","address")}
  <h3>7. Social / messaging links</h3>
  ${SOCIALS.map(s=>`<label>${s[1]}</label><input value="${esc(d.links[s[0]]||"")}" placeholder="https://…" oninput="updL('${s[0]}',this.value)">`).join("")}
- <h3>8. E-Card QR in post</h3>
+ <h3>8. QR in post — opens this post (clickable buttons)</h3>
+ <p class="note">QR එක scan කළාම මේ post එකම open වෙනවා. Website / WhatsApp / Call / Email / Map / social buttons click කරන්න පුළුවන්.<br>
+ <b>Step 1:</b> Post එක හදලා ඉවර වුණාම “Copy web post link” ඔබන්න.<br>
+ <b>Step 2:</b> is.gd එකට ගිහින් ඒ link එක shortened link එකක් හදාගන්න.<br>
+ <b>Step 3:</b> Short link එක පහළ box එකට paste කරන්න. QR එක auto generate වෙලා post එකට fix වෙනවා.<br>
+ <b>Step 4:</b> PNG/JPG download කරන්න.</p>
+ <div class="row"><button onclick="copyWebLink()">🔗 Step 1: Copy web post link</button>
+ <button class="ghost" onclick="window.open('https://is.gd/','_blank')">Step 2: Open is.gd</button></div>
  <label><input type="checkbox" style="width:auto" ${d.qr?"checked":""} onchange="d.qr=this.checked;save();build()"> Show QR in post</label>
- ${field("QR link","qrLink")}
+ ${field("Step 3: Upload / paste short link (is.gd) — QR generates automatically","qrLink","https://is.gd/xxxxxx")}
+ <p><button class="gold" onclick="fixQR()">Step 3: Generate QR & fix in post ✓</button></p>
+ ${field("Text on top of QR (උදා: Scan me)","qrLabel","Scan me")}
+ <p class="note">E-Card එකට QR එක ඕනේ නම්, short link box එකට E-Card link එක දාන්න. උදා: https://is.gd/PgDFnH</p>
  <label>QR position</label><select onchange="upd('qrPos',this.value)">
  <option value="right" ${d.qrPos==="right"?"selected":""}>Bottom right</option>
  <option value="left" ${d.qrPos==="left"?"selected":""}>Bottom left</option></select>
@@ -284,7 +287,7 @@ function sizeOpts(cur){return [[.7,"Extra small"],[.85,"Small"],[1,"Medium (auto
 function removeImg(k){d[k]="";save();build();toast(k==="logo"?"Logo deleted":"Product photo deleted")}
 function setShape(k){d.shape=k;save();build()}
 function setTheme(k){d.theme=k;const t=THEMES.find(x=>x[0]===k);if(t){d.c1=t[3];d.c2=t[4];d.b3=t[5];d.b4=t[6]}d.useColors=false;save();build()}
-function setColor(k,v){d[k]=v;d.useColors=true;save();paint()}
+function setColor(k,v){d[k]=v;d.useColors=true;save();paint();const sw=document.querySelector('.sw.on i');if(sw)sw.style.background=`radial-gradient(circle at 18% 18%,${d.accent} 0,transparent 55%),radial-gradient(circle at 85% 90%,${d.c2} 0,transparent 60%),linear-gradient(135deg,${d.c1},${d.c2})`}
 function resetColors(){const t=THEMES.find(x=>x[0]===d.theme);if(t){d.c1=t[3];d.c2=t[4];d.b3=t[5];d.b4=t[6]}d.useColors=false;save();build()}
 async function uploadToSupabase(blob,prefix){
  const name=prefix+"-"+Date.now()+"-"+Math.random().toString(36).slice(2,10)+".jpg";
@@ -325,6 +328,8 @@ async function downloadPDF(){
 function webLink(){return location.origin+location.pathname+"?p="+enc(d)}
 function copyText(t){navigator.clipboard&&navigator.clipboard.writeText(t);toast("Copied: "+t)}
 function copyWebLink(){copyText(webLink())}
+function fixQR(){if(!d.qrLink||!/^https?:\/\//.test(d.qrLink)){toast("Paste short link first / මුලින් short link එක paste කරන්න");return}
+ d.qr=true;save();build();toast("QR generated & fixed in post ✓ Scan කරලා බලන්න")}
 function saveContact(){
  const v=["BEGIN:VCARD","VERSION:3.0","FN:"+d.name,"ORG:"+d.company,
  d.phone?"TEL:"+d.phone:"",d.email?"EMAIL:"+d.email:"",d.website?"URL:"+d.website:"",

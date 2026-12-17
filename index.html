@@ -20,10 +20,10 @@ input,select,textarea{width:100%;padding:10px;border-radius:10px;border:1px soli
 textarea{min-height:64px}.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid button{background:#26315c;text-align:left}
 .grid button.on{background:#6d28d9;outline:2px solid #f5c542}
-.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sw{height:44px;border-radius:10px;cursor:pointer;border:2px solid transparent}
+.swatches{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sw{border-radius:12px;cursor:pointer;border:2px solid transparent;background:#0d1530;overflow:hidden}.sw i{display:block;height:44px}.sw span{display:block;padding:7px 9px;font-size:13px;font-weight:700}.sw small{display:block;padding:0 9px 8px;color:#b9c4e8;font-size:11px}
 .sw.on{border-color:#f5c542}
 .stage{display:flex;flex-direction:column;align-items:center;gap:14px}
-.post{position:relative;overflow:hidden;border-radius:22px;width:min(92vw,620px);color:#fff;box-shadow:0 24px 60px rgba(0,0,0,.5);
+.post{position:relative;overflow:hidden;border-radius:22px;width:min(92vw,620px);color:#fff;box-shadow:0 24px 60px rgba(0,0,0,.5);container-type:inline-size;--fit:1;--scale:1;--hfs:1;--ofs:1;--dfs:1;--logosize:1;
 background:linear-gradient(145deg,var(--c1),var(--c2));isolation:isolate}
 .post.round{border-radius:50%}
 .post .gridbg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:34px 34px;z-index:0}
@@ -42,25 +42,27 @@ linear-gradient(transparent 84.8%,rgba(255,255,255,.25) 85%,transparent 85.2%)}
 .wave{position:absolute;left:-20%;right:-20%;bottom:-18%;height:45%;border-radius:50%;background:rgba(255,255,255,.14);z-index:0;animation:wave 6s ease-in-out infinite}
 @keyframes wave{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-18px) rotate(2deg)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
-.in{position:relative;z-index:2;padding:6%;height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2.2%}
-.logo{width:24%;aspect-ratio:1;background:#fff;border-radius:18%;display:flex;align-items:center;justify-content:center;overflow:hidden;font-weight:900;color:var(--ac);font-size:34px;flex:none}
+.in{position:relative;z-index:2;padding:4.5% 5%;height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:calc(1.6cqw*var(--fit)*var(--scale));overflow:hidden}
+.logorow{width:100%;display:flex;flex:none}.logorow.left{justify-content:flex-start}.logorow.center{justify-content:center}.logorow.right{justify-content:flex-end}
+.logo{width:calc(20cqw*var(--fit)*var(--logosize));max-width:34%;aspect-ratio:1;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;font-weight:900;color:var(--ac);font-size:calc(6cqw*var(--fit));flex:none}
+.logo.round{border-radius:50%}.logo.square{border-radius:4%}.logo.rounded{border-radius:18%}
 .logo img{width:100%;height:100%;object-fit:contain;background:#fff}
-.eyebrow{letter-spacing:3px;text-transform:uppercase;font-size:clamp(11px,2.4vw,15px);color:#ffe9a8;font-weight:700}
-h1{margin:0;font-size:clamp(26px,6vw,52px);line-height:1.05}
-.offer{display:inline-block;background:var(--ac);padding:8px 18px;border-radius:999px;font-weight:900;font-size:clamp(15px,3.4vw,24px)}
-.desc{font-size:clamp(14px,3vw,20px);opacity:.94;max-width:92%}
-.photo{width:72%;max-height:38%;object-fit:cover;border-radius:16px;border:3px solid rgba(255,255,255,.65)}
-.price{font-size:clamp(20px,4.5vw,34px);font-weight:900;color:#ffe9a8}
-.name{font-weight:900;font-size:clamp(16px,3.6vw,24px)}.company{opacity:.9}
+.eyebrow{letter-spacing:.45cqw;text-transform:uppercase;font-size:calc(2.5cqw*var(--fit)*var(--scale));color:#ffe9a8;font-weight:700}
+h1{margin:0;font-size:calc(8.2cqw*var(--fit)*var(--scale)*var(--hfs));line-height:1.05;max-width:96%}
+.offer{display:inline-block;background:var(--ac);padding:calc(1.2cqw*var(--fit)) calc(3.4cqw*var(--fit));border-radius:999px;font-weight:900;font-size:calc(3.8cqw*var(--fit)*var(--scale)*var(--ofs))}
+.desc{font-size:calc(3.1cqw*var(--fit)*var(--scale)*var(--dfs));opacity:.94;max-width:92%;line-height:1.3}
+.photo{width:66%;height:calc(30cqw*var(--fit));object-fit:cover;border-radius:16px;border:3px solid rgba(255,255,255,.65);flex:none}
+.price{font-size:calc(5cqw*var(--fit)*var(--scale));font-weight:900;color:#ffe9a8}
+.name{font-weight:900;font-size:calc(3.8cqw*var(--fit)*var(--scale))}.company{opacity:.9;font-size:calc(3cqw*var(--fit)*var(--scale))}
 .btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.btns a{background:rgba(255,255,255,.94);color:#17204a;text-decoration:none;font-weight:800;padding:9px 14px;border-radius:999px;font-size:14px}
+.btns a{background:rgba(255,255,255,.94);color:#17204a;text-decoration:none;font-weight:800;padding:calc(1.3cqw*var(--fit)) calc(2.6cqw*var(--fit));border-radius:999px;font-size:calc(2.6cqw*var(--fit)*var(--scale))}
 .social{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.social a{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:17px}
-.qrbox{position:absolute;bottom:4%;z-index:3;background:#fff;color:#111;border-radius:12px;padding:7px;text-align:center}
+.social a{width:calc(7cqw*var(--fit));height:calc(7cqw*var(--fit));border-radius:50%;background:rgba(255,255,255,.18);color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:calc(3.4cqw*var(--fit))}
+.qrbox{position:absolute;bottom:3.5%;z-index:3;background:#fff;color:#111;border-radius:12px;padding:calc(1cqw*var(--fit));text-align:center}
 .qrbox.right{right:4%}.qrbox.left{left:4%}
-.qrbox .q{width:82px;height:82px}.qrbox .q img,.qrbox .q canvas{width:82px!important;height:82px!important}
-.qrbox small{display:block;font-size:10px;font-weight:700;margin-top:3px;max-width:96px;word-break:break-all}
-.foot{margin-top:auto;font-size:12px;opacity:.92}.foot b{color:#ffe9a8}
+.qrbox .q{width:calc(15cqw*var(--fit));height:calc(15cqw*var(--fit));margin:auto}.qrbox .q img,.qrbox .q canvas{width:100%!important;height:100%!important}
+.qrbox small{display:block;font-size:calc(1.8cqw*var(--fit));font-weight:700;margin-top:3px;max-width:calc(17cqw*var(--fit));word-break:break-all}
+.foot{margin-top:auto;font-size:calc(2.1cqw*var(--fit));opacity:.95;line-height:1.35;flex:none}.foot b{color:#ffe9a8}
 .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .note{font-size:13px;color:#b9c4e8;line-height:1.5}
 #lock{position:fixed;inset:0;background:rgba(5,8,20,.94);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
@@ -81,9 +83,9 @@ const SHAPES=[
 ["youtube","YouTube thumbnail / banner",1280,720],["round","Round shape",1080,1080],
 ["banner","Banner shape",1500,500],["portrait","Portrait post",1080,1350]];
 const THEMES=[
-["aurora","AI Aurora","#7c3aed","#1e1b4b","#0ea5e9"],["sunset","AI Sunset","#f97316","#7c2d12","#db2777"],
-["ocean","AI Ocean","#0077b6","#082f49","#06b6d4"],["neon","AI Neon Circuit","#22c55e","#052e16","#a3e635"],
-["forest","AI Forest","#16a34a","#052e16","#84cc16"],["candy","AI Candy Pop","#ec4899","#500724","#f59e0b"]];
+["aurora","AI Aurora","#7c3aed","#1e1b4b","#0ea5e9","Glowing aurora mesh with AI grid"],["sunset","AI Sunset","#f97316","#7c2d12","#db2777","Warm sunset gradient, soft light orbs"],
+["ocean","AI Ocean","#0077b6","#082f49","#06b6d4","Deep ocean blue with tech waves"],["neon","AI Neon Circuit","#7c3aed","#2e1065","#06b6d4","Dark neon circuit style"],
+["forest","AI Forest","#16a34a","#052e16","#84cc16","Fresh green organic AI shapes"],["candy","AI Candy Pop","#ec4899","#500724","#f59e0b","Bright playful colours"]];
 const EFFECTS=[["sparkle","Sparkle glitter"],["orbs","Floating glowing orbs"],["sweep","Light sweep"],
 ["circuit","AI circuit lines"],["wave","Colour wave"],["gem","Gem sparkle"],["none","No animation"]];
 const SOCIALS=[["whatsapp","WhatsApp","fa-brands fa-whatsapp","#25D366"],["facebook","Facebook","fa-brands fa-facebook-f","#1877F2"],
@@ -95,7 +97,7 @@ shape:"instagram",theme:"aurora",accent:"#7c3aed",c1:"#1e1b4b",c2:"#0ea5e9",useC
 logo:"",photo:"",photoMode:"frame",eyebrow:"Special Offer",headline:"Natural Ceylon Gemstones",
 offer:"Up to 25% OFF",desc:"Beautiful natural gemstones and jewellery from Sri Lanka. Visit us today.",
 price:"",name:"Wasantha Chandrakumara",company:"GEMZ Int: HK",phone:"",email:"",website:"",address:"",
-qr:true,qrLink:"https://is.gd/PgDFnH",qrPos:"right",qrText:true,links:{}};
+qr:true,qrLink:"https://is.gd/PgDFnH",qrPos:"right",qrText:true,links:{},logoShape:"rounded",logoPos:"center",logoSize:1,contentScale:1,headlineSize:1,offerSize:1,descSize:1};
 function save(){try{localStorage.setItem("epost_data",JSON.stringify(d))}catch(e){}}
 function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function toast(m){const t=$("toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",4200)}
@@ -115,13 +117,14 @@ function effectHTML(){
  return h}
 function postHTML(clickable){
  const s=shape(),ratio=s[2]/s[3];
+ const fit=ratio>=2.6?.42:ratio>=1.7?.58:ratio>=1.25?.78:ratio>=.85?1:ratio>=.65?1.02:1.06;
  const btn=(href,icon,text)=>href?`<a ${clickable?`href="${esc(href)}" target="_blank"`:""}><i class="${icon}"></i> ${text}</a>`:"";
  const social=SOCIALS.filter(x=>d.links[x[0]]).map(x=>`<a ${clickable?`href="${esc(d.links[x[0]])}" target="_blank"`:""} style="background:${x[3]}" title="${x[1]}"><i class="${x[2]}"></i></a>`).join("");
- return `<div class="post ${d.shape==="round"?"round":""}" id="post" style="--ac:${d.accent};--c1:${d.c1};--c2:${d.c2};aspect-ratio:${s[2]}/${s[3]};${ratio>1.4?"width:min(94vw,860px)":""}">
+ return `<div class="post ${d.shape==="round"?"round":""}" id="post" style="--ac:${d.accent};--c1:${d.c1};--c2:${d.c2};--fit:${fit};--scale:${d.contentScale||1};--hfs:${d.headlineSize||1};--ofs:${d.offerSize||1};--dfs:${d.descSize||1};--logosize:${d.logoSize||1};aspect-ratio:${s[2]}/${s[3]};${ratio>1.4?"width:min(94vw,860px)":""}">
  <div class="gridbg"></div>${effectHTML()}
  ${d.photo&&d.photoMode==="background"?`<img src="${esc(d.photo)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.38;z-index:0">`:""}
  <div class="in">
-  <div class="logo">${d.logo?`<img src="${esc(d.logo)}" crossorigin="anonymous">`:esc(initials())}</div>
+  <div class="logorow ${d.logoPos||"center"}"><div class="logo ${d.logoShape||"rounded"}">${d.logo?`<img src="${esc(d.logo)}" crossorigin="anonymous">`:esc(initials())}</div></div>
   ${d.eyebrow?`<div class="eyebrow">${esc(d.eyebrow)}</div>`:""}
   <h1>${esc(d.headline)}</h1>
   ${d.offer?`<div class="offer">${esc(d.offer)}</div>`:""}
@@ -155,7 +158,7 @@ function build(){
  <h3>1. Post shape / platform</h3><div class="grid">
  ${SHAPES.map(s=>`<button class="${d.shape===s[0]?"on":""}" onclick="setShape('${s[0]}')">${s[1]}<br><small>${s[2]}×${s[3]}</small></button>`).join("")}</div>
  <h3>2. AI template colours</h3><div class="swatches">
- ${THEMES.map(t=>`<div class="sw ${d.theme===t[0]?"on":""}" title="${t[1]}" style="background:linear-gradient(135deg,${t[3]},${t[4]})" onclick="setTheme('${t[0]}')"></div>`).join("")}</div>
+ ${THEMES.map(t=>`<div class="sw ${d.theme===t[0]?"on":""}" onclick="setTheme('${t[0]}')"><i style="background:linear-gradient(135deg,${t[3]},${t[4]})"></i><span>${t[1]}</span><small>${t[5]||""}</small></div>`).join("")}</div>
  <div class="row"><div><label>Accent colour</label><input type="color" value="${d.accent}" oninput="setColor('accent',this.value)"></div>
  <div><label>Background 1</label><input type="color" value="${d.c1}" oninput="setColor('c1',this.value)"></div></div>
  <label>Background 2</label><input type="color" value="${d.c2}" oninput="setColor('c2',this.value)">
@@ -168,6 +171,24 @@ function build(){
  <label>Photo style</label><select onchange="upd('photoMode',this.value)">
  <option value="frame" ${d.photoMode==="frame"?"selected":""}>Photo in frame</option>
  <option value="background" ${d.photoMode==="background"?"selected":""}>Photo as background</option></select>
+ <div class="row"><button class="ghost" onclick="removeImg('logo')">🗑 Delete logo</button>
+ <button class="ghost" onclick="removeImg('photo')">🗑 Delete product photo</button></div>
+ <label>Logo shape</label><select onchange="upd('logoShape',this.value)">
+ <option value="round" ${d.logoShape==="round"?"selected":""}>Round</option>
+ <option value="square" ${d.logoShape==="square"?"selected":""}>Square</option>
+ <option value="rounded" ${d.logoShape==="rounded"?"selected":""}>Rounded square</option></select>
+ <label>Logo place (top only)</label><select onchange="upd('logoPos',this.value)">
+ <option value="left" ${d.logoPos==="left"?"selected":""}>Top left</option>
+ <option value="center" ${d.logoPos==="center"?"selected":""}>Top middle</option>
+ <option value="right" ${d.logoPos==="right"?"selected":""}>Top right</option></select>
+ <label>Logo size</label><select onchange="upd('logoSize',parseFloat(this.value))">
+ ${sizeOpts(d.logoSize)}</select>
+ <h3>Post inside setup (auto-adjust)</h3>
+ <p class="note">All details stay inside the post and auto-adjust for every shape. Use these only if you want bigger/smaller.</p>
+ <label>Content working size</label><select onchange="upd('contentScale',parseFloat(this.value))">${sizeOpts(d.contentScale)}</select>
+ <label>Headline font size</label><select onchange="upd('headlineSize',parseFloat(this.value))">${sizeOpts(d.headlineSize)}</select>
+ <label>Offer font size</label><select onchange="upd('offerSize',parseFloat(this.value))">${sizeOpts(d.offerSize)}</select>
+ <label>Description font size</label><select onchange="upd('descSize',parseFloat(this.value))">${sizeOpts(d.descSize)}</select>
  <p class="note">Images are compressed and uploaded to Supabase storage. Finished posts download to your device only — light storage, make lots of posts.</p>
  <h3>5. Advertisement details</h3>
  ${field("Small top text","eyebrow")}${field("Headline","headline")}
@@ -203,6 +224,9 @@ function build(){
  <p class="note">PNG/JPG picture buttons cannot click — use QR scan, caption link, web post link, or PDF for clickable buttons.</p>
  </div></div>`;
  paint()}
+function sizeOpts(cur){return [[.7,"Extra small"],[.85,"Small"],[1,"Medium (auto)"],[1.15,"Large"],[1.3,"Extra large"]]
+ .map(o=>`<option value="${o[0]}" ${Number(cur||1)===o[0]?"selected":""}>${o[1]}</option>`).join("")}
+function removeImg(k){d[k]="";save();build();toast(k==="logo"?"Logo deleted":"Product photo deleted")}
 function setShape(k){d.shape=k;save();build()}
 function setTheme(k){d.theme=k;const t=THEMES.find(x=>x[0]===k);d.accent=t[2];d.c1=t[3];d.c2=t[4];d.useColors=false;save();build()}
 function setColor(k,v){d[k]=v;d.useColors=true;save();paint()}

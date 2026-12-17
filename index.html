@@ -54,15 +54,16 @@ h1{margin:0;font-size:calc(8.2cqw*var(--fit)*var(--scale)*var(--hfs));line-heigh
 .photo{width:66%;height:calc(30cqw*var(--fit));object-fit:cover;border-radius:16px;border:3px solid rgba(255,255,255,.65);flex:none}
 .price{font-size:calc(5cqw*var(--fit)*var(--scale));font-weight:900;color:#ffe9a8}
 .name{font-weight:900;font-size:calc(3.8cqw*var(--fit)*var(--scale))}.company{opacity:.9;font-size:calc(3cqw*var(--fit)*var(--scale))}
-.btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.btns{display:flex;flex-wrap:wrap;gap:calc(1.2cqw*var(--fit));justify-content:center}
 .btns a{background:rgba(255,255,255,.94);color:#17204a;text-decoration:none;font-weight:800;padding:calc(1.3cqw*var(--fit)) calc(2.6cqw*var(--fit));border-radius:999px;font-size:calc(2.6cqw*var(--fit)*var(--scale))}
-.social{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.social{display:flex;gap:calc(1.4cqw*var(--fit));justify-content:center;flex-wrap:wrap}
 .social a{width:calc(7cqw*var(--fit));height:calc(7cqw*var(--fit));border-radius:50%;background:rgba(255,255,255,.18);color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:calc(3.4cqw*var(--fit))}
 .qrbox{position:absolute;bottom:3.5%;z-index:3;background:#fff;color:#111;border-radius:12px;padding:calc(1cqw*var(--fit));text-align:center}
 .qrbox.right{right:4%}.qrbox.left{left:4%}
 .qrbox .q{width:calc(15cqw*var(--fit));height:calc(15cqw*var(--fit));margin:auto}.qrbox .q img,.qrbox .q canvas{width:100%!important;height:100%!important}
 .qrbox small{display:block;font-size:calc(1.8cqw*var(--fit));font-weight:700;margin-top:3px;max-width:calc(17cqw*var(--fit));word-break:break-all}
-.foot{margin-top:auto;font-size:calc(2.1cqw*var(--fit));opacity:.95;line-height:1.35;flex:none}.foot b{color:#ffe9a8}
+.post.round .in{padding:11% 15%}
+.foot{margin-top:auto;font-size:calc(2.1cqw*var(--fit));opacity:.95;line-height:1.35;flex:none;max-width:64%}.foot b{color:#ffe9a8}
 .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .note{font-size:13px;color:#b9c4e8;line-height:1.5}
 #lock{position:fixed;inset:0;background:rgba(5,8,20,.94);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
@@ -120,7 +121,7 @@ function postHTML(clickable){
  const fit=ratio>=2.6?.42:ratio>=1.7?.58:ratio>=1.25?.78:ratio>=.85?1:ratio>=.65?1.02:1.06;
  const btn=(href,icon,text)=>href?`<a ${clickable?`href="${esc(href)}" target="_blank"`:""}><i class="${icon}"></i> ${text}</a>`:"";
  const social=SOCIALS.filter(x=>d.links[x[0]]).map(x=>`<a ${clickable?`href="${esc(d.links[x[0]])}" target="_blank"`:""} style="background:${x[3]}" title="${x[1]}"><i class="${x[2]}"></i></a>`).join("");
- return `<div class="post ${d.shape==="round"?"round":""}" id="post" style="--ac:${d.accent};--c1:${d.c1};--c2:${d.c2};--fit:${fit};--scale:${d.contentScale||1};--hfs:${d.headlineSize||1};--ofs:${d.offerSize||1};--dfs:${d.descSize||1};--logosize:${d.logoSize||1};aspect-ratio:${s[2]}/${s[3]};${ratio>1.4?"width:min(94vw,860px)":""}">
+ return `<div class="post ${d.shape==="round"?"round":""}" id="post" data-fit="${fit}" style="--ac:${d.accent};--c1:${d.c1};--c2:${d.c2};--fit:${fit};--scale:${d.contentScale||1};--hfs:${d.headlineSize||1};--ofs:${d.offerSize||1};--dfs:${d.descSize||1};--logosize:${d.logoSize||1};aspect-ratio:${s[2]}/${s[3]};${ratio>1.4?"width:min(94vw,860px)":""}">
  <div class="gridbg"></div>${effectHTML()}
  ${d.photo&&d.photoMode==="background"?`<img src="${esc(d.photo)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.38;z-index:0">`:""}
  <div class="in">
@@ -150,7 +151,12 @@ function drawQR(){const q=$("qr");if(!q||!d.qr)return;q.innerHTML="";
 function field(label,key,ph=""){return `<label>${label}</label><input value="${esc(d[key])}" placeholder="${ph}" oninput="upd('${key}',this.value)">`}
 function upd(k,v){d[k]=v;save();paint()}
 function updL(k,v){d.links[k]=v;save();paint()}
-function paint(){const st=$("stage");if(st){st.innerHTML=postHTML(false);drawQR()}}
+function fitPost(){const post=$("post");if(!post)return;const inner=post.querySelector(".in");if(!inner)return;
+ let fit=parseFloat(post.dataset.fit||"1")||1;post.style.setProperty("--fit",fit);
+ for(let i=0;i<48;i++){if(inner.scrollHeight<=post.clientHeight+2&&inner.scrollWidth<=post.clientWidth+2)break;
+  fit*=0.94;if(fit<0.16)fit=0.16;post.style.setProperty("--fit",fit);if(fit<=0.16)break}}
+function paint(){const st=$("stage");if(st){st.innerHTML=postHTML(false);drawQR();fitPost();setTimeout(fitPost,700)}}
+window.addEventListener("resize",()=>fitPost());
 function build(){
  $("app").innerHTML=`<header><b>✨ E-Post Generator</b><span>
  <button class="ghost" onclick="lockNow()">Lock</button></span></header>
@@ -250,6 +256,7 @@ function uploadImg(input,key){
    catch(e){toast(e.message)}},"image/jpeg",.86)};
  img.onerror=()=>toast("Could not read that image");img.src=url}
 async function renderCanvas(){
+ fitPost();
  const s=shape(),el=$("post");
  const scale=s[2]/el.offsetWidth;
  return html2canvas(el,{scale:Math.max(1,scale),useCORS:true,backgroundColor:null,logging:false})}
@@ -307,7 +314,7 @@ if(params.get("p")){
  try{d=Object.assign(d,dec(params.get("p")));
  $("app").innerHTML=`<div class="visitor"><div id="stage"></div>
  <p class="note" style="text-align:center">Tap a button above, or scan the QR. powered by <b>GEMZ Ai Studio</b> © 2026</p></div>`;
- $("stage").innerHTML=postHTML(true);drawQR();
+ $("stage").innerHTML=postHTML(true);drawQR();fitPost();setTimeout(fitPost,700);
  }catch(e){$("app").innerHTML='<div class="visitor"><h2>Post link problem</h2><p>Please ask the owner for a new link.</p></div>'}
 }else{showLock()}
 </script></body></html>
